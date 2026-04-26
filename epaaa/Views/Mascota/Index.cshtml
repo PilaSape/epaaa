@@ -1,0 +1,61 @@
+﻿@model IEnumerable<epaaa.Models.Mascota>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-check">Create nueva mascota</a>
+</p>
+@if (!Model.Any())
+{
+    <p class="text-danger">Aún no se cargó ninguna mascota.</p>
+    <a asp-controller="Mascota" asp-action="Create" class="btn btn-success">Cargar primer mascota</a>
+
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NombreMascota)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TipoEspecie)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EdadMascota)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NombreDuenio)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreMascota)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TipoEspecie)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EdadMascota)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreDuenio)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+<a asp-controller="Home" asp-action="Index" class="btn btn-outline-succes">Inicio</a>
+
